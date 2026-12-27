@@ -85,29 +85,32 @@ img { max-width: 100%; }
 .galeria { padding: 72px var(--lado) 0; }
 .galeria:last-of-type { padding-bottom: 80px; }
 .galeria h2 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; font-stretch: 62%; line-height: 1; margin-bottom: 24px; }
-.filme { margin-bottom: 28px; }
-.filme video { display: block; width: min(100%, 80svh * 16 / 9); height: auto; aspect-ratio: 16 / 9; background: #000; margin-bottom: 8px; }
-.filme figcaption { font-size: 1rem; }
 .art-grid { columns: 3 260px; column-gap: 16px; }
 .art-grid.ecras { columns: 4 200px; }
 .galeria .acoes { margin-bottom: 24px; }
 .art-grid li { break-inside: avoid; margin-bottom: 20px; }
 .art-grid a { display: block; font-size: 1rem; text-decoration: none; }
 .art-grid a:hover span { text-decoration: underline; }
-.art-grid img { display: block; width: 100%; height: auto; margin-bottom: 8px; background: #f3f3f3; outline: 1px solid rgb(0 0 0 / .1); outline-offset: -1px; }
+.art-grid :is(img, video) { display: block; width: 100%; height: auto; margin-bottom: 8px; background: #f3f3f3; outline: 1px solid rgb(0 0 0 / .1); outline-offset: -1px; }
+
+.filme { position: relative; }
+.filme button { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; padding: 0; overflow: hidden; text-indent: 200%; white-space: nowrap; background: #0b0b0b; border: 0; border-radius: 50%; cursor: pointer; }
+.filme button::before { content: ""; position: absolute; inset: 14px 15px; border: solid #fff; border-width: 0 5px; }
+.filme button[aria-pressed="true"]::before { inset: 14px 13px 14px 17px; border: 0; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
 
 /* Com rato, a legenda sobe por cima da imagem; em ecrã táctil fica por baixo. */
 @media (hover: hover) {
 	.art-grid a { position: relative; overflow: hidden; }
-	.art-grid img { margin-bottom: 0; transition: transform .6s var(--curva); }
+	.art-grid :is(img, video) { margin-bottom: 0; transition: transform .6s var(--curva); }
 	.art-grid span { position: absolute; inset: auto 0 0; padding: 14px 16px; background: #0b0b0b; color: #fff; font-size: 1.375rem; font-weight: 700; font-stretch: 62%; line-height: 1.15; transform: translateY(101%); transition: transform .4s var(--curva), font-stretch .5s var(--curva); }
-	.art-grid a:is(:hover, :focus-visible) img { transform: scale(1.06); }
+	.art-grid a:is(:hover, :focus-visible) :is(img, video) { transform: scale(1.06); }
 	.art-grid a:is(:hover, :focus-visible) span { transform: none; font-stretch: 100%; text-decoration: none; }
 }
 
 #visor { margin: auto; max-width: 96vw; max-height: 96vh; padding: 16px; background: #fff; color: #0b0b0b; border: 0; text-align: center; }
 #visor::backdrop { background: rgb(0 0 0 / .88); }
-#visor img { max-height: 76vh; }
+#visor :is(img, video) { max-height: 76vh; }
+#visor video { width: min(100%, 76vh * 16 / 9); height: auto; aspect-ratio: 16 / 9; }
 #visor p { margin: 12px 0; font-weight: 600; }
 .visor-nav { display: flex; justify-content: center; gap: 10px; }
 .visor-nav button { font: inherit; font-weight: 600; min-height: 44px; padding: 0 18px; color: inherit; background: none; border: 2px solid; border-radius: 99px; cursor: pointer; }
@@ -155,13 +158,13 @@ img { max-width: 100%; }
 		.parede li:nth-child(5n+4) { --de: 30%; }
 		.parede li:nth-child(5n) { --de: 40%; }
 
-		/* Nhonga: avança-se pela avenida e a noite nasce ao fundo da estrada */
+		/* Nhonga: avança-se pela avenida, escurece, e a rua acende-se a partir do escuro */
 		.jogo { view-timeline: --jogo; height: 300vh; }
 		.jogo .cena, .arte .cena { position: sticky; top: var(--topo); height: calc(100svh - var(--topo)); overflow: clip; }
 		.jogo .cena { display: block; }
 		.jogo img { position: absolute; inset: 0; height: 100%; animation: linear both; animation-timeline: --jogo; }
-		.jogo .dia { transform-origin: 48% 49%; animation-name: avancar; animation-range: contain 0% contain 75%; }
-		.jogo .noite { animation-name: anoitecer; animation-range: contain 35% contain 85%; }
+		.jogo .dia { transform-origin: 48% 49%; animation-name: avancar; animation-range: contain 0% contain 55%; }
+		.jogo .noite { animation-name: anoitecer; animation-range: contain 53% contain 90%; }
 		.legenda { position: absolute; left: 0; bottom: 0; width: min(480px, 100%); padding: 28px 32px 32px var(--lado); background: #0e2a38; }
 		.jogo h2 { animation: alargar linear both; animation-timeline: --jogo; animation-range: contain 0% contain 85%; }
 
@@ -173,8 +176,8 @@ img { max-width: 100%; }
 }
 @keyframes apertar { to { font-stretch: 62%; } }
 @keyframes abrir { from { transform: rotateX(-92deg); } }
-@keyframes avancar { to { transform: scale(1.6); } }
-@keyframes anoitecer { from { clip-path: circle(0% at 48% 49%); transform: scale(1.2); } to { clip-path: circle(120% at 48% 49%); } }
+@keyframes avancar { 45% { filter: none; } to { transform: scale(1.5); filter: brightness(.04) saturate(.6); } }
+@keyframes anoitecer { from { opacity: 0; filter: brightness(.04); } 6% { opacity: 1; filter: brightness(.04); } to { filter: none; } }
 @keyframes alargar { from { font-stretch: 62%; } to { font-stretch: 120%; } }
 @keyframes de-lado { to { transform: translateX(calc(100vw - 100%)); } }
 

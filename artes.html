@@ -45,11 +45,8 @@
 
 	<section class="galeria" aria-labelledby="a-3d">
 		<h2 id="a-3d"><span data-i18n="a-3d">Retratos e personagens 3D</span></h2>
-		<figure class="filme" id="metahuman">
-			<video src="video/metahuman.mp4" poster="video/metahuman.webp" width="1280" height="720" controls muted loop playsinline preload="none" aria-labelledby="filme-leg"></video>
-			<figcaption id="filme-leg" data-i18n="art-metahuman">Personagem do Daz Genesis passada para MetaHuman com o GenesisBridge, no Unreal Engine. O movimento é da Epic Games.</figcaption>
-		</figure>
 		<ul class="art-grid">
+			<li class="filme" id="metahuman"><a href="video/metahuman.mp4"><video src="video/metahuman.mp4" poster="video/metahuman.webp" width="1280" height="720" muted loop playsinline preload="none"></video><span data-i18n="art-metahuman">MetaHuman feito com o GenesisBridge. O movimento é da Epic Games.</span></a><button type="button" aria-pressed="true" data-i18n="v-pause">Pausar vídeo</button></li>
 			<li><a href="images/artes/retrato-lenco.webp"><img src="images/artes/retrato-lenco.webp" width="1280" height="720" alt="" loading="lazy" /><span data-i18n="art-retrato-lenco">Retrato com lenço</span></a></li>
 			<li><a href="images/artes/retrato-trancas.webp"><img src="images/artes/retrato-trancas.webp" width="1330" height="886" alt="" loading="lazy" /><span data-i18n="art-retrato-trancas">Retrato com tranças, 2015</span></a></li>
 			<li><a href="images/artes/perfil-2.webp"><img src="images/artes/perfil-2.webp" width="688" height="892" alt="" loading="lazy" /><span data-i18n="art-perfil-2">Perfil com dreadlocks, 2022</span></a></li>
@@ -112,6 +109,7 @@
 
 	<dialog id="visor" aria-labelledby="visor-leg">
 		<img alt="" />
+		<video controls muted loop playsinline hidden aria-labelledby="visor-leg"></video>
 		<p id="visor-leg"></p>
 		<div class="visor-nav">
 			<button type="button" data-v="-1" data-i18n="v-prev">Anterior</button>

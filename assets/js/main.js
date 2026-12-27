@@ -15,7 +15,8 @@
 			"art-drap-editor": "DrapCoding, editor de páginas",
 			"art-kukura-doacoes": "Kukura, doações",
 			"art-kukura-jornada": "Kukura, jornada",
-			"art-metahuman": "Personagem do Daz Genesis passada para MetaHuman com o GenesisBridge, no Unreal Engine. O movimento é da Epic Games.",
+			"art-metahuman": "MetaHuman feito com o GenesisBridge. O movimento é da Epic Games.",
+			"v-pause": "Pausar vídeo",
 			"w-equip": "Empoderando Moçambique",
 			"w-cohen": "Marcenaria artesanal, Estados Unidos",
 			"w-caper": "Escritório de advogados, Brasil, 2024",
@@ -177,7 +178,8 @@
 			"art-drap-editor": "DrapCoding, page editor",
 			"art-kukura-doacoes": "Kukura, donations",
 			"art-kukura-jornada": "Kukura, journey",
-			"art-metahuman": "Daz Genesis character turned into a MetaHuman with GenesisBridge, in Unreal Engine. The motion is by Epic Games.",
+			"art-metahuman": "MetaHuman made with GenesisBridge. The motion is by Epic Games.",
+			"v-pause": "Pause video",
 			"w-equip": "Empoderando Moçambique",
 			"w-cohen": "Handmade woodwork, United States",
 			"w-caper": "Law firm, Brazil, 2024",
@@ -367,10 +369,15 @@
 		const visor = document.getElementById("visor");
 		if (!visor) return;
 		const links = [...document.querySelectorAll(".art-grid a")];
+		const img = visor.querySelector("img"), video = visor.querySelector("video");
 		let n = 0;
 		const mostrar = (i) => {
 			n = (i + links.length) % links.length;
-			visor.querySelector("img").src = links[n].href;
+			const filme = links[n].href.endsWith(".mp4");
+			img.hidden = filme;
+			video.hidden = !filme;
+			if (filme) { video.src = links[n].href; video.play().catch(() => {}); }
+			else { video.pause(); img.src = links[n].href; }
 			visor.querySelector("p").textContent = links[n].textContent.trim();
 		};
 		links.forEach((a, i) => a.addEventListener("click", (ev) => {
@@ -384,16 +391,25 @@
 			if (v === "0" || ev.target === visor) visor.close();
 			else if (v) mostrar(n + Number(v));
 		});
+		visor.addEventListener("close", () => video.pause());
 		visor.addEventListener("keydown", (ev) => {
 			if (ev.key === "ArrowLeft") mostrar(n - 1);
 			if (ev.key === "ArrowRight") mostrar(n + 1);
 		});
 	}
 
-	/* O vídeo toca enquanto está à vista; com movimento reduzido só pelos controlos. */
+	/* O vídeo da grelha toca enquanto está à vista; o botão pára-o. Com movimento reduzido começa parado. */
 	const filme = document.querySelector(".filme video");
-	if (filme && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-		new IntersectionObserver(([e]) => e.isIntersecting ? filme.play().catch(() => {}) : filme.pause(), { threshold: .4 }).observe(filme);
+	if (filme) {
+		const botao = document.querySelector(".filme button");
+		let parado = matchMedia("(prefers-reduced-motion: reduce)").matches, visivel = false;
+		const acertar = () => {
+			botao.setAttribute("aria-pressed", parado);
+			if (visivel && !parado) filme.play().catch(() => {});
+			else filme.pause();
+		};
+		botao.addEventListener("click", () => { parado = !parado; acertar(); });
+		new IntersectionObserver(([e]) => { visivel = e.isIntersecting; acertar(); }, { threshold: .4 }).observe(filme);
 	}
 
 	initLang();
