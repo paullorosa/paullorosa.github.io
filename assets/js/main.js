@@ -7,6 +7,14 @@
 
 	const STRINGS = {
 		pt: {
+			"art-enredo-missao": "Enredo, editor de missões",
+			"art-fonte-inicio": "Fonte da Vida, início",
+			"art-learn-ler": "LearnWisdom, ler e ouvir",
+			"art-drap-editor": "DrapCoding, editor de páginas",
+			"art-kukura-doacoes": "Kukura, doações",
+			"art-learn-licoes": "LearnWisdom, lições",
+			"art-fonte-livros": "Fonte da Vida, livros",
+			"art-kukura-jornada": "Kukura, jornada",
 			"art-metahuman": "Personagem do Daz Genesis passada para MetaHuman com o GenesisBridge, animada no Unreal Engine",
 			"w-equip": "Empoderando Moçambique",
 			"w-cohen": "Marcenaria artesanal, Estados Unidos",
@@ -165,6 +173,14 @@
 			"h-rec": "Prémio e parceiros",
 		},
 		en: {
+			"art-enredo-missao": "Enredo, mission editor",
+			"art-fonte-inicio": "Fonte da Vida, home",
+			"art-learn-ler": "LearnWisdom, read and listen",
+			"art-drap-editor": "DrapCoding, page editor",
+			"art-kukura-doacoes": "Kukura, donations",
+			"art-learn-licoes": "LearnWisdom, lessons",
+			"art-fonte-livros": "Fonte da Vida, books",
+			"art-kukura-jornada": "Kukura, journey",
 			"art-metahuman": "Daz Genesis character turned into a MetaHuman with GenesisBridge, animated in Unreal Engine",
 			"w-equip": "Empoderando Moçambique",
 			"w-cohen": "Handmade woodwork, United States",
