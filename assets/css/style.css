@@ -96,6 +96,15 @@ img { max-width: 100%; }
 .art-grid a:hover span { text-decoration: underline; }
 .art-grid img { display: block; width: 100%; height: auto; margin-bottom: 8px; background: #f3f3f3; outline: 1px solid rgb(0 0 0 / .1); outline-offset: -1px; }
 
+/* Com rato, a legenda sobe por cima da imagem; em ecrã táctil fica por baixo. */
+@media (hover: hover) {
+	.art-grid a { position: relative; overflow: hidden; }
+	.art-grid img { margin-bottom: 0; transition: transform .6s var(--curva); }
+	.art-grid span { position: absolute; inset: auto 0 0; padding: 14px 16px; background: #0b0b0b; color: #fff; font-size: 1.375rem; font-weight: 700; font-stretch: 62%; line-height: 1.15; transform: translateY(101%); transition: transform .4s var(--curva), font-stretch .5s var(--curva); }
+	.art-grid a:is(:hover, :focus-visible) img { transform: scale(1.06); }
+	.art-grid a:is(:hover, :focus-visible) span { transform: none; font-stretch: 100%; text-decoration: none; }
+}
+
 #visor { margin: auto; max-width: 96vw; max-height: 96vh; padding: 16px; background: #fff; color: #0b0b0b; border: 0; text-align: center; }
 #visor::backdrop { background: rgb(0 0 0 / .88); }
 #visor img { max-height: 76vh; }
