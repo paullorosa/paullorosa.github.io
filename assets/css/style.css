@@ -84,6 +84,9 @@ img { max-width: 100%; }
 .galeria { padding: 72px var(--lado) 0; }
 .galeria:last-of-type { padding-bottom: 80px; }
 .galeria h2 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; font-stretch: 62%; line-height: 1; margin-bottom: 24px; }
+.filme { margin-bottom: 28px; }
+.filme video { display: block; width: min(100%, 80svh * 16 / 9); height: auto; aspect-ratio: 16 / 9; background: #000; margin-bottom: 8px; }
+.filme figcaption { font-size: 1rem; }
 .art-grid { columns: 3 260px; column-gap: 16px; }
 .galeria .acoes { margin-bottom: 24px; }
 .art-grid li { break-inside: avoid; margin-bottom: 20px; }

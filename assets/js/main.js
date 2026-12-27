@@ -7,6 +7,7 @@
 
 	const STRINGS = {
 		pt: {
+			"art-metahuman": "Personagem do Daz Genesis passada para MetaHuman com o GenesisBridge, animada no Unreal Engine",
 			"w-equip": "Empoderando Moçambique",
 			"w-cohen": "Marcenaria artesanal, Estados Unidos",
 			"w-caper": "Escritório de advogados, Brasil",
@@ -74,7 +75,7 @@
 			"art-blender-2016": "Carro no Blender, 2016",
 			"art-escultura-2013": "Escultura digital, 2013",
 			"art-primeiros-2008": "Primeiros trabalhos, 2008",
-			"art-sub": "Do primeiro graffiti digital às personagens 3D. Clica numa imagem para a ver em grande.",
+			"art-sub": "Interfaces de apps, personagens 3D, animação e marcas. Clica numa imagem para a ver em grande.",
 			"ap-dica": "Arrasta para rodar",
 			"ap-cv": "Descarregar CV",
 			"ap-end": "Vamos falar?",
@@ -165,6 +166,7 @@
 			"h-rec": "Prémio e parceiros",
 		},
 		en: {
+			"art-metahuman": "Daz Genesis character turned into a MetaHuman with GenesisBridge, animated in Unreal Engine",
 			"w-equip": "Empoderando Moçambique",
 			"w-cohen": "Handmade woodwork, United States",
 			"w-caper": "Law firm, Brazil",
@@ -232,7 +234,7 @@
 			"art-blender-2016": "Car in Blender, 2016",
 			"art-escultura-2013": "Digital sculpting, 2013",
 			"art-primeiros-2008": "Early work, 2008",
-			"art-sub": "From the first digital graffiti to 3D characters. Click an image to see it larger.",
+			"art-sub": "App interfaces, 3D characters, animation and brands. Click an image to see it larger.",
 			"ap-dica": "Drag to rotate",
 			"ap-cv": "Download CV",
 			"ap-end": "Shall we talk?",
@@ -380,6 +382,12 @@
 			if (ev.key === "ArrowLeft") mostrar(n - 1);
 			if (ev.key === "ArrowRight") mostrar(n + 1);
 		});
+	}
+
+	/* O vídeo toca enquanto está à vista; com movimento reduzido só pelos controlos. */
+	const filme = document.querySelector(".filme video");
+	if (filme && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+		new IntersectionObserver(([e]) => e.isIntersecting ? filme.play().catch(() => {}) : filme.pause(), { threshold: .4 }).observe(filme);
 	}
 
 	initLang();
