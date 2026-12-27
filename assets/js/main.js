@@ -7,10 +7,11 @@
 
 	const STRINGS = {
 		pt: {
+			"art-learn-capa": "LearnWisdom, boas-vindas",
+			"ap-learn-capa": "Boas-vindas",
 			"art-ia": "Nenhuma arte desta página foi gerada por IA.",
 			"art-enredo-missao": "Enredo, editor de missões",
 			"art-fonte-devocional": "Fonte da Vida, devocional",
-			"art-learn-ler": "LearnWisdom, ler e ouvir",
 			"art-drap-editor": "DrapCoding, editor de páginas",
 			"art-kukura-doacoes": "Kukura, doações",
 			"art-kukura-jornada": "Kukura, jornada",
@@ -168,10 +169,11 @@
 			"h-rec": "Prémio e parceiros",
 		},
 		en: {
+			"art-learn-capa": "LearnWisdom, welcome",
+			"ap-learn-capa": "Welcome",
 			"art-ia": "No artwork on this page was generated with AI.",
 			"art-enredo-missao": "Enredo, mission editor",
 			"art-fonte-devocional": "Fonte da Vida, devotional",
-			"art-learn-ler": "LearnWisdom, read and listen",
 			"art-drap-editor": "DrapCoding, page editor",
 			"art-kukura-doacoes": "Kukura, donations",
 			"art-kukura-jornada": "Kukura, journey",
