@@ -1,0 +1,79 @@
+/* apps.html: um só dispositivo que muda de forma. --r é a proporção da tela visível;
+   por estar registada, o browser anima-a e o dispositivo passa de telemóvel a desktop ou TV. */
+@property --r { syntax: "<number>"; inherits: true; initial-value: 0.462; }
+
+/* Sem JavaScript cada app mostra as telas em linha, com a sua cor. */
+.app { padding: 64px clamp(20px, 4vw, 56px); background: var(--fundo); color: var(--tinta); }
+.app h2 { font-size: clamp(3.25rem, 6.6vw, 7rem); font-weight: 800; font-stretch: 62%; line-height: .95; letter-spacing: -.015em; margin-bottom: .3em; transition: font-stretch .7s var(--curva); }
+.app p { max-width: 44ch; text-wrap: pretty; }
+.app .papel { margin-top: .6em; }
+.app .tec { margin-top: .75em; font-size: 1rem; font-weight: 600; }
+.telas { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 28px; }
+.telas img { height: 420px; width: auto; max-width: 100%; border-radius: 14px; }
+
+/* Com JavaScript */
+.js .montra { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); }
+.js .lista { grid-area: 1 / 1; }
+.js .app { min-height: calc(100vh - var(--topo)); display: flex; flex-direction: column; justify-content: center; background: none; color: inherit; }
+.js .app.largo h2 { font-stretch: 100%; }
+.palco { grid-area: 1 / 2; position: sticky; top: var(--topo); height: calc(100vh - var(--topo)); container-type: size; display: grid; place-items: center; perspective: 1500px; overflow: clip; cursor: grab; touch-action: pan-y; user-select: none; }
+.palco:active { cursor: grabbing; }
+.palco[hidden] { display: none; }
+/* O volume são camadas empilhadas em Z (criadas em apps.js), mais as costas. */
+.aparelho { --esp: 26px; grid-area: 1 / 1; position: relative; padding: 10px; border-radius: 48px; background: #0b0b0b; transform-style: preserve-3d; will-change: transform; transition: --r .7s var(--curva), border-radius .7s var(--curva); }
+.aparelho.largo { border-radius: 16px; }
+.camada, .costas { position: absolute; inset: 0; border-radius: inherit; }
+.camada { background: #55585c; transform: translateZ(calc(var(--n) * var(--esp) * -1)); }
+.camada.canto { background: #1c1d1f; }
+.costas { display: grid; place-items: center; background: var(--tinta); color: var(--fundo); backface-visibility: hidden; transform: translateZ(calc(var(--esp) * -1 - 1px)) rotateY(180deg); }
+.costas span { font-size: 3.5rem; font-weight: 800; font-stretch: 62%; line-height: 1; writing-mode: vertical-rl; }
+.largo .costas span { writing-mode: initial; font-stretch: 100%; }
+.costas::before { content: ""; position: absolute; top: 22px; left: 22px; width: 64px; height: 64px; border-radius: 20px; background: radial-gradient(circle at 32% 32%, #000 0 10px, transparent 11px), radial-gradient(circle at 68% 68%, #000 0 10px, transparent 11px), #7d8186; }
+.largo .costas::before { display: none; }
+.chao { grid-area: 1 / 1; align-self: end; width: 46cqw; height: 26px; margin-bottom: 8px; border-radius: 50%; background: rgb(0 0 0 / .38); filter: blur(14px); }
+.dica { position: absolute; bottom: 10px; right: clamp(20px, 4vw, 56px); font-size: .9375rem; transition: opacity .3s; }
+.rodou .dica { opacity: 0; }
+.ecra { position: relative; overflow: hidden; border-radius: 38px; aspect-ratio: var(--r); width: min(82cqw, 78cqh * var(--r)); backface-visibility: hidden; transform: translateZ(.5px); transition: border-radius .7s var(--curva); }
+.largo .ecra { border-radius: 7px; }
+.ecra::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / .22) 50%, transparent 60%) no-repeat; background-size: 300% 100%; background-position: var(--luz, 0%) 0; }
+.ecra img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; clip-path: inset(100% 0 0 0); }
+.ecra img.antes { clip-path: inset(0); }
+.ecra img.agora { clip-path: inset(0); z-index: 1; transition: clip-path .7s var(--curva); }
+.js .telas { gap: 10px; }
+.telas[hidden] { display: none; }
+.telas button { font: inherit; font-size: 1rem; font-weight: 600; min-height: 44px; padding: 0 18px; color: inherit; background: none; border: 2px solid currentColor; border-radius: 99px; cursor: pointer; }
+.telas button[aria-pressed="true"] { background: var(--tinta); color: var(--fundo); border-color: var(--tinta); }
+
+
+/* Índice das apps, por baixo do menu */
+:root { --topo: 104px; }
+.topo { flex-wrap: wrap; row-gap: 0; align-content: center; transition: background-color .6s; }
+.indice { order: 9; width: 100%; display: flex; justify-content: space-between; gap: 12px; border-top: 1.5px solid; }
+.indice a { text-decoration: none; white-space: nowrap; line-height: 36px; border-bottom: 3px solid transparent; }
+.indice a:hover, .indice a[aria-current] { border-color: currentColor; }
+@media (max-width: 960px) { :root { --topo: 64px; } .indice { display: none; } }
+
+/* Telemóvel: o dispositivo fica fixo em cima e o texto passa por baixo dele. */
+@media (max-width: 760px) {
+	.js .montra { grid-template-columns: minmax(0, 1fr); }
+	.js .palco, .js .lista { grid-area: 1 / 1; }
+	.palco { z-index: 2; height: 50svh; background: var(--fundo); transition: background-color .6s; }
+	.js .app { min-height: calc(100svh - var(--topo)); padding-top: calc(50svh + 20px); padding-bottom: 32px; justify-content: flex-start; }
+	.app h2 { font-size: clamp(2.75rem, 14vw, 4rem); }
+	.logo { width: 48px; height: 48px; border-radius: 12px; margin-bottom: 10px; }
+	#kaia .logo { padding: 8px; }
+	.js .telas { gap: 8px; }
+	.telas button { padding: 0 15px; }
+	.app p { font-size: 1.0625rem; line-height: 1.4; }
+	.telas, .ligacoes { margin-top: 16px; }
+	.aparelho { --esp: 18px; padding: 6px; border-radius: 30px; }
+	.dica { display: none; }
+	.costas span { font-size: 2.5rem; }
+	.costas::before { scale: .7; transform-origin: 0 0; }
+	.ecra { border-radius: 24px; width: min(82cqw, 84cqh * var(--r)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	*, .ecra img.agora { transition: none !important; }
+}

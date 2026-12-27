@@ -7,260 +7,320 @@
 
 	const STRINGS = {
 		pt: {
-			kicker: "disponível para colaborações",
-			role: "frontend & designer",
-			"role-art": "artista",
-			"role-eng": "software engineer",
-			years: "anos",
-			"ph-hint": "copia a tua foto para aqui",
-			caption: "retrato · self",
-			loc: "Maputo / Beira, Moçambique",
-			bio: "14+ anos entre design gráfico, vídeo, modelação 3D e desenvolvimento. Construo produtos com impacto local — apps de cidadania, saúde, educação e ferramentas próprias como o Kaia para cidades procedurais.",
-			"nav-kaia": "Kaia",
-			"nav-work": "trabalho",
-			"nav-os": "open source",
-			"nav-exp": "percurso",
-			"nav-stack": "stack",
-			"nav-contact": "contacto",
-
-			"kaia-tag": "projecto pessoal",
-			"kaia-status": "em desenvolvimento",
-			"kaia-sub": "cidades procedurais",
-			"kaia-tagline": "O único produto que desenho de raiz e ao meu próprio ritmo. Toolkit desktop composto por duas ferramentas que conversam entre si.",
-			"kaia-visit": "visitar página",
-			"kt-grelha-pill": "layout · 2D → 3D",
-			"kt-grelha-desc": "Gera o tecido urbano. Pinta-se a malha em 2D — lotes, ruas, blocos — e o motor reconstrói a cidade em 3D.",
-			"kt-grelha-b1": "malha procedural",
-			"kt-grelha-b2": "lote → bloco → bairro",
-			"kt-grelha-b3": "export 3D",
-			"kt-dna-pill": "rules · identity",
-			"kt-dna-desc": "Define o \"DNA\" de cada bairro: alturas, materiais, densidade, ritmo. Regras simples; resultado complexo e único.",
-			"kt-dna-b1": "regras → estilo",
-			"kt-dna-b2": "materiais & alturas",
-			"kt-dna-b3": "variação controlada",
-
-			pitch: "14+ anos a desenhar e construir produtos digitais em Moçambique. Do storyboard 3D à linha de código, do gov ao social. Foco em coisas que funcionam offline e fazem diferença local.",
-			"m-years": "anos de carreira",
-			"m-products": "produtos digitais",
-			"m-sectors": "sectores · gov · saúde · social · agro · comércio",
-			"m-stack": "pt · en · design · dev · 3D · vídeo",
-
-			"work-title": "produtos por sector",
-			"work-sub": "Apps e produtos onde fui responsável pelo frontend, design ou ambos. Agrupados pelo público que servem.",
-
-			"sec-gov": "cidadania · leis · serviços públicos",
-			"sec-health": "saúde pública · emergências · prevenção",
-			"sec-social": "cultura · educação · fé · línguas",
-			"sec-agro": "cadeias produtivas · vendas · trânsito",
-
-			"m-juris": "App de cidadania. Leis moçambicanas simplificadas, em texto + áudio. 20.000+ utilizadores.",
-			"m-dondo": "Portal oficial do município. Serviços, anúncios, transparência.",
-			"m-consultare": "Primeiros socorros offline. Desenvolvido com médicos MZ. Aprovação MISAU.",
-			"m-doamoz": "Plataforma de doações na área da saúde em Moçambique.",
-			"m-semmo": "Sistema de Emergência Médica de Moçambique. Resposta rápida no terreno.",
-			"m-fonte": "Bíblia áudio sincronizada em 30+ línguas africanas. Offline-first.",
-			"m-kukura": "App de impacto social — apoio comunitário e empreendedorismo local.",
-			"m-cyanga": "1º lugar Indigitous Beira 2020 — Melhor Tecnologia & Inovação. Hoje integrado no Fonte da Vida.",
-			"m-learn": "Plataforma para aprender inglês através de histórias e tópicos de interesse. Foco em falantes de birmanês. Pré-lançamento.",
-			"st-wip": "em dev",
-			"m-fams": "Farmers and Agent Management System. Núcleo de gestão para agronegócio em Manica e outras províncias. GIZ.",
-			"m-perpi": "Sistema de compras online — frontend e checkout. Bezalel/MZ-Coders.",
-			"m-abastece": "App comunitária para condutores em MZ. Combustível em tempo real.",
-			"m-manna": "Software para hospitality & turismo. Suite mobile/web.",
-
-			"ml-no-public": "sem link público",
-			"ml-mobile": "mobile",
-
-			"more-apps": "+ outras apps que ajudei a construir",
-
-			"web-title": "web institucional & freelance",
-			"web-sub": "Sites para organizações, ONGs e clientes comerciais — frontend ou pacote completo.",
-			"w-equip": "organização · Beira, MZ",
-			"w-empoder": "ONG · empoderamento social",
-			"w-dondo": "portal municipal · Dondo",
-			"w-cohen": "marcenaria artesanal · EUA",
-			"w-caper": "programador · ES, Brasil",
-			"w-fams": "plataforma · Beira",
-
-			"os-title": "open source",
-			"os-sub": "Repos próprios e contribuições às organizações onde colaboro.",
-			"os-orgs": "organizações",
-			"o-mz": "~44 repos · Manna, Perpi, dev tools",
-			"o-equip": "hackpoverty · empoderando · low-code",
-			"o-start": "incubadora · spec-kit workshops",
-			"o-genesi": "software house",
-
-			"exp-title": "percurso",
-			"exp-sub": "Da edição de vídeo ao frontend, passando por design 3D. Cronologia condensada.",
-			"t-now": "actual",
-			"t-urban-role": "Proprietário",
-			"t-golden-role": "Modelagem 3D + Python",
-			"t-empoder-role": "Programador frontend + designer",
-			"t-moza-role": "Designer + ilustrador 3D",
-			"t-nve-role": "Editor de vídeo + camera man",
-			"t-ms-role": "Editor + camera man + designer",
-			"t-africa-role": "Editor de vídeo + genéricos",
-
-			"stack-title": "stack",
-			"stack-sub": "Ferramentas com que trabalho no dia-a-dia. Curiosidade activa por IA, automação e gráficos procedurais.",
-			"s-dev": "desenvolvimento",
-			"s-design": "design",
-			"s-3d": "3D & motion",
-			"s-interest": "interesses activos",
-			"s-llm": "LLMs & IA aplicada",
-			"s-auto": "automação de tarefas",
-			"s-proc": "gráficos procedurais",
-			"s-emb": "sistemas embebidos",
-
-			"recog-title": "reconhecimentos & parceiros",
-			"recog-sub": "Quem financiou, quem distinguiu, e quem ajudou a tornar os produtos possíveis.",
-			"recog-prizes": "reconhecimentos",
-			"recog-funders": "financiadores & parceiros",
-			"r-cyanga": "1º lugar — C-YANGA · Melhor Tecnologia & Inovação",
-			"r-hb": "Hack Beira 2020 · participação",
-			"r-more": "acrescentar prémios & menções",
-
-			"contact-title": "contacto",
-			"contact-sub": "Para projectos, parcerias ou apenas uma conversa. Respondo em 2–3 dias úteis.",
-			"f-name": "nome",
-			"f-email": "email",
-			"f-message": "mensagem",
-			"f-send": "enviar mensagem",
-			"f-note": "abre o teu cliente de email com a mensagem pronta.",
-			"k-email": "email",
-			"k-phone": "telefone",
-			"k-loc": "localização",
-			"k-loc-val": "Maputo / Beira, MZ",
-			"k-tz": "fuso",
-			"back-top": "voltar ao topo ↑",
+			"w-equip": "Empoderando Moçambique",
+			"w-cohen": "Marcenaria artesanal, Estados Unidos",
+			"w-caper": "Escritório de advogados, Brasil",
+			"s-dev": "Código",
+			"s-design": "Design",
+			"s-3d": "3D e vídeo",
+			"l-bridge": "Leva personagens do Daz para MetaHuman no Unreal",
+			"l-gear": "Edita roupa no Blender e devolve-a ao jogo no Unreal",
+			"l-kyno": "Captura de movimento com uma interface em Godot",
+			"l-ce": "Gera texturas, arte e lettering no próprio computador",
+			"l-nooso": "Um lançador e um gestor de ficheiros para Android",
+			"bio": "Faço apps, jogos e as ferramentas com que os construo. Frontend, design e 3D em Moçambique, há mais de 14 anos.",
+			"art-retrato-lenco": "Retrato com lenço",
+			"art-retrato-trancas": "Retrato com tranças, 2015",
+			"art-perfil-2": "Perfil com dreadlocks",
+			"art-perfil-1": "Perfil",
+			"art-retrato-sentado": "Rapaz sentado",
+			"art-retrato-luz": "Retrato em contraluz",
+			"art-figura-cidade": "Figura na cidade, 2016",
+			"art-personagem-crianca": "Personagem infantil, 2016",
+			"a-3d": "Retratos e personagens 3D",
+			"art-carro": "Carro em parque de estacionamento",
+			"art-bicicleta": "Manobra de bicicleta",
+			"art-danca": "Dança na rua, fotograma, 2025",
+			"art-urbanzone-motion": "UrbanZone, motion, 2011",
+			"a-scene": "Cenas e animação",
+			"art-nhamas-bar": "Nhama's Bar, fachada",
+			"art-maliha": "Maliha, letreiro 3D",
+			"art-farmacia-mario": "Farmácia Mário, montra",
+			"art-carrinha": "Decoração de viatura",
+			"art-lales": "Lales Fashion, logótipo",
+			"art-continental": "Continental Cleaners, logótipo",
+			"art-urbanzone": "UrbanZone, logótipo",
+			"art-um-de-junho": "1 de Junho, lettering",
+			"a-brand": "Marca e espaços",
+			"v-prev": "Anterior",
+			"v-close": "Fechar",
+			"v-next": "Seguinte",
+			"art-retrato-folhas": "Retrato entre folhas",
+			"art-retrato-turbante": "Retrato com turbante",
+			"art-retrato-olhar": "Retrato, estudo de pele",
+			"art-figura-jardim": "Figura no jardim",
+			"art-homem-rua": "Homem encostado, 2023",
+			"art-uz-personagem": "Personagem UrbanZone",
+			"art-carro-viaduto": "Carro sob o viaduto",
+			"art-autocarro-2011": "Em cima do autocarro, 2011",
+			"art-cenario": "Cenário urbano, fotograma",
+			"art-ghousia-noite": "Farmácia Ghousia, letreiro à noite",
+			"art-manna": "Manna Software, logótipo",
+			"art-c-pres": "C-Pres, logótipo",
+			"art-hack-2024": "#HACK 2024, camisola",
+			"art-greenmoz": "GreenMoz, roll-up",
+			"art-hack4life": "Hack4Life, cartaz",
+			"art-fina-flor": "Fina Flor, folheto",
+			"art-graffiti": "Graffiti digital",
+			"a-ui": "Apps e interfaces",
+			"art-juris-app": "Juris, app",
+			"art-recall-ui": "reCall, interface",
+			"art-fams": "FAMS, imagem de loja",
+			"art-doar": "Doar para Transformar, protótipo",
+			"a-proc": "Processo",
+			"art-leao-malha": "Leão, malha, 2025",
+			"art-leao-cabeca": "Leão, materiais, 2025",
+			"art-leao-corpo": "Leão, corpo completo, 2025",
+			"art-blender-2016": "Carro no Blender, 2016",
+			"art-escultura-2013": "Escultura digital, 2013",
+			"art-primeiros-2008": "Primeiros trabalhos, 2008",
+			"art-sub": "Do primeiro graffiti digital às personagens 3D. Clica numa imagem para a ver em grande.",
+			"ap-dica": "Arrasta para rodar",
+			"ap-cv": "Descarregar CV",
+			"ap-end": "Vamos falar?",
+			"ap-end-p": "Esta página é HTML, CSS e JavaScript, sem frameworks. O código está aberto.",
+			"ap-mail": "Enviar email",
+			"ap-code": "Ver o código",
+			"ap-port": "Portfólio completo",
+			"nav-apps": "Apps",
+			"ap-nterra": "O jogo do STOP para bares, igrejas e eventos. Cada pessoa responde no telemóvel, a TV mostra a partida e um tablet controla tudo, em tempo real e sem internet.",
+			"ap-nterra-rodada": "Rodada",
+			"ap-nterra-resultado": "Resultado",
+			"ap-nterra-tv": "Ecrã da TV",
+			"ap-juris": "As leis de Moçambique explicadas em linguagem simples, em texto e áudio. Mais de 20.000 pessoas já a usaram.",
+			"ap-juris-inicio": "Início",
+			"ap-kukura": "Liga associações a quem as quer apoiar: causas, doações e um percurso guiado para cada organização crescer.",
+			"ap-kukura-causas": "Causas",
+			"ap-kukura-doacoes": "Doações",
+			"ap-kukura-jornada": "Jornada",
+			"ap-fonte": "A Bíblia em áudio com o texto sincronizado, em línguas africanas. Continua a funcionar sem internet.",
+			"ap-fonte-inicio": "Início",
+			"ap-fonte-livros": "Livros",
+			"ap-fonte-devocional": "Devocional",
+			"ap-learn": "Aprender inglês a ouvir. O texto acompanha a voz e basta tocar numa palavra para ver o que significa.",
+			"ap-learn-ler": "Ler e ouvir",
+			"ap-learn-licoes": "Lições",
+			"ap-fams": "Gestão de agricultores e agentes de campo. No terreno marca-se a área de produção no mapa. No escritório usa-se a versão de desktop.",
+			"ap-fams-entrada": "Telemóvel",
+			"ap-fams-mapa": "Mapa",
+			"ap-fams-desktop": "Desktop",
+			"ap-salmodia": "A Bíblia cantada, com uma cassete como leitor. Está em desenvolvimento.",
+			"ap-salmodia-entrada": "Entrada",
+			"ap-salmodia-livros": "Livros",
+			"ap-kaia": "Desenha-se a rua e a cidade nasce à volta: prédios, passeios, rios e pontes, em 3D. Os mapas saem prontos para jogos.",
+			"ap-kaia-cidade": "Cidade",
+			"ap-kaia-desenho": "Desenho",
+			"ap-kaia-rua": "Rua",
+			"ap-enredo": "Escrever as missões de um jogo sem programar. Cada missão é uma lista de passos, e a história liga-as umas às outras.",
+			"ap-enredo-missao": "Missão",
+			"ap-enredo-historia": "História",
+			"ap-drap": "Editor visual de páginas que trabalha sem internet. Arrastam-se blocos de Bootstrap, Material, Ionic ou Tailwind e exporta-se o código.",
+			"ap-drap-editor": "Editor",
+			"ap-juris-papel": "Design e frontend meus, em equipa com a Empoderando Moçambique, que faz o backend.",
+			"ap-fonte-papel": "Design e frontend meus, em equipa com a Empoderando Moçambique, que faz o backend.",
+			"ap-learn-papel": "Design e frontend meus, em equipa com a Empoderando Moçambique, que faz o backend.",
+			"ap-kukura-papel": "Design e frontend meus, em equipa com a Empoderando Moçambique, que faz o backend.",
+			"ap-fams-papel": "Design e frontend meus, em equipa com a Empoderando Moçambique, que faz o backend.",
+			"ap-nterra-papel": "Design e código meus.",
+			"ap-kaia-papel": "Design e código meus.",
+			"ap-enredo-papel": "Design e código meus.",
+			"ap-salmodia-papel": "Design e código meus.",
+			"ap-drap-papel": "Design e código meus, sobre o GrapesJS. Começou num pequeno exemplo público no GitHub.",
+			"nav-inicio": "Início",
+			"nav-artes": "Artes",
+			"nav-contacto": "Contacto",
+			"ap-h1": "Apps de Paulo de Araújo Rosa",
+			"ap-kaia-site": "Página do Kaia",
+			"p-dondo": "Portal oficial do município",
+			"p-abastece": "Onde há combustível, em tempo real",
+			"p-semmo": "Sistema de Emergência Médica de Moçambique",
+			"p-doamoz": "Doações na área da saúde",
+			"p-perpi": "Compras online, com a MZ-Coders",
+			"p-manna": "Gestão para hotelaria e turismo",
+			"p-cyanga": "Hoje faz parte da Fonte da Vida",
+			"p-tambem": "Também ajudei em Aidai, Geenetech e Recall",
+			"w-fonte": "Site da app",
+			"w-learn": "Site da app",
+			"w-juris": "Site da app",
+			"os": "Também colaboro em código aberto:",
+			"t-emp": "Frontend e design",
+			"t-urb": "Proprietário",
+			"t-gol": "Modelação 3D e Python",
+			"t-moz": "Designer e ilustrador 3D",
+			"t-nve": "Editor de vídeo e operador de câmara",
+			"t-ms": "Vídeo, câmara e design",
+			"t-afr": "Editor de vídeo e genéricos",
+			"desde": "desde",
+			"r-premio": "1.º lugar em Melhor Tecnologia e Inovação no Indigitous Beira 2020, com o C-YANGA.",
+			"r-quem": "Trabalhei em projetos com o apoio de",
+			"ver-apps": "Ver as apps",
+			"ver-artes": "Ver as artes",
+			"nhonga": "Um jogo de mundo aberto passado na Beira, em Unreal Engine 5. Tem trânsito, multidão, polícia e chuva. Está em desenvolvimento.",
+			"h-artes": "Do graffiti ao 3D",
+			"h-prod": "Outros produtos",
+			"h-tools": "Ferramentas de jogos e 3D",
+			"h-sites": "Sites",
+			"h-perc": "Percurso",
+			"h-stack": "Com que trabalho",
+			"h-rec": "Prémio e parceiros",
 		},
 		en: {
-			kicker: "open for collaborations",
-			role: "frontend & designer",
-			"role-art": "artist",
-			"role-eng": "software engineer",
-			years: "years",
-			"ph-hint": "drop your photo here",
-			caption: "self portrait",
-			loc: "Maputo / Beira, Mozambique",
-			bio: "14+ years across graphic design, video, 3D modelling and development. I build products with local impact — apps for civic life, health and education, and personal tools like Kaia for procedural cities.",
-			"nav-kaia": "Kaia",
-			"nav-work": "work",
-			"nav-os": "open source",
-			"nav-exp": "experience",
-			"nav-stack": "stack",
-			"nav-contact": "contact",
-
-			"kaia-tag": "personal project",
-			"kaia-status": "in development",
-			"kaia-sub": "procedural cities",
-			"kaia-tagline": "The only product I design from scratch, at my own pace. A desktop toolkit made of two tools that talk to each other.",
-			"kaia-visit": "visit page",
-			"kt-grelha-pill": "layout · 2D → 3D",
-			"kt-grelha-desc": "Lays out the urban fabric. You paint the mesh in 2D — lots, streets, blocks — and the engine rebuilds the city in 3D.",
-			"kt-grelha-b1": "procedural mesh",
-			"kt-grelha-b2": "lot → block → neighbourhood",
-			"kt-grelha-b3": "3D export",
-			"kt-dna-pill": "rules · identity",
-			"kt-dna-desc": "Defines each neighbourhood's \"DNA\": heights, materials, density, rhythm. Simple rules; complex, unique result.",
-			"kt-dna-b1": "rules → style",
-			"kt-dna-b2": "materials & heights",
-			"kt-dna-b3": "controlled variation",
-
-			pitch: "14+ years designing and building digital products in Mozambique. From 3D storyboard to a line of code, from gov to social. Focused on things that work offline and make a local difference.",
-			"m-years": "years in the field",
-			"m-products": "digital products",
-			"m-sectors": "sectors · gov · health · social · agro · commerce",
-			"m-stack": "pt · en · design · dev · 3D · video",
-
-			"work-title": "products by sector",
-			"work-sub": "Apps and products where I led frontend, design, or both. Grouped by the audience they serve.",
-
-			"sec-gov": "citizenship · laws · public services",
-			"sec-health": "public health · emergencies · prevention",
-			"sec-social": "culture · education · faith · languages",
-			"sec-agro": "value chains · sales · mobility",
-
-			"m-juris": "Civic app. Mozambican laws made simple, in text + audio. 20,000+ users.",
-			"m-dondo": "Official municipal portal. Services, announcements, transparency.",
-			"m-consultare": "Offline first-aid guide. Built with MZ doctors. MISAU-approved.",
-			"m-doamoz": "Donations platform in the health space in Mozambique.",
-			"m-semmo": "Mozambique Medical Emergency System. Fast response on the ground.",
-			"m-fonte": "Synchronised audio Bible in 30+ African languages. Offline-first.",
-			"m-kukura": "Social-impact app — community support and local entrepreneurship.",
-			"m-cyanga": "1st place Indigitous Beira 2020 — Best Tech & Innovation. Now merged into Fonte da Vida.",
-			"m-learn": "Learn English through stories and topics that interest you. Built for Burmese speakers. Pre-launch.",
-			"st-wip": "in dev",
-			"m-fams": "Farmers and Agent Management System. Core platform for agribusiness in Manica and other provinces. GIZ.",
-			"m-perpi": "Online shopping platform — frontend and checkout. Bezalel/MZ-Coders.",
-			"m-abastece": "Community app for drivers in MZ. Real-time fuel info.",
-			"m-manna": "Hospitality & tourism software. Mobile/web suite.",
-
-			"ml-no-public": "no public link",
-			"ml-mobile": "mobile",
-
-			"more-apps": "+ other apps I've helped build",
-
-			"web-title": "institutional & freelance web",
-			"web-sub": "Sites for organisations, NGOs and commercial clients — frontend or full delivery.",
-			"w-equip": "organisation · Beira, MZ",
-			"w-empoder": "NGO · social empowerment",
-			"w-dondo": "municipal portal · Dondo",
-			"w-cohen": "artisanal woodworking · USA",
-			"w-caper": "developer · ES, Brazil",
-			"w-fams": "platform · Beira",
-
-			"os-title": "open source",
-			"os-sub": "Personal repos and contributions to the organisations I collaborate with.",
-			"os-orgs": "organisations",
-			"o-mz": "~44 repos · Manna, Perpi, dev tools",
-			"o-equip": "hackpoverty · empoderando · low-code",
-			"o-start": "incubator · spec-kit workshops",
-			"o-genesi": "software house",
-
-			"exp-title": "experience",
-			"exp-sub": "From video editing to frontend, with 3D design in between. Condensed timeline.",
-			"t-now": "present",
-			"t-urban-role": "Owner",
-			"t-golden-role": "3D modelling + Python",
-			"t-empoder-role": "Frontend developer + designer",
-			"t-moza-role": "Designer + 3D illustrator",
-			"t-nve-role": "Video editor + camera",
-			"t-ms-role": "Editor + camera + designer",
-			"t-africa-role": "Video editor + titles",
-
-			"stack-title": "stack",
-			"stack-sub": "Day-to-day tools. Active curiosity for AI, automation and procedural graphics.",
-			"s-dev": "development",
-			"s-design": "design",
-			"s-3d": "3D & motion",
-			"s-interest": "active interests",
-			"s-llm": "LLMs & applied AI",
-			"s-auto": "task automation",
-			"s-proc": "procedural graphics",
-			"s-emb": "embedded systems",
-
-			"recog-title": "recognition & partners",
-			"recog-sub": "Who funded, who distinguished, and who helped make the products possible.",
-			"recog-prizes": "recognition",
-			"recog-funders": "funders & partners",
-			"r-cyanga": "1st place — C-YANGA · Best Tech & Innovation",
-			"r-hb": "Hack Beira 2020 · participant",
-			"r-more": "add prizes & mentions",
-
-			"contact-title": "contact",
-			"contact-sub": "For projects, partnerships, or just a chat. I reply within 2–3 business days.",
-			"f-name": "name",
-			"f-email": "email",
-			"f-message": "message",
-			"f-send": "send message",
-			"f-note": "opens your mail client with the message prefilled.",
-			"k-email": "email",
-			"k-phone": "phone",
-			"k-loc": "location",
-			"k-loc-val": "Maputo / Beira, Mozambique",
-			"k-tz": "timezone",
-			"back-top": "back to top ↑",
+			"w-equip": "Empoderando Moçambique",
+			"w-cohen": "Handmade woodwork, United States",
+			"w-caper": "Law firm, Brazil",
+			"s-dev": "Code",
+			"s-design": "Design",
+			"s-3d": "3D and video",
+			"l-bridge": "Takes Daz characters to MetaHuman in Unreal",
+			"l-gear": "Edits clothing in Blender and sends it back to the Unreal game",
+			"l-kyno": "Motion capture with a Godot interface",
+			"l-ce": "Generates textures, art and lettering on your own computer",
+			"l-nooso": "A launcher and a file manager for Android",
+			"bio": "I make apps, games and the tools I build them with. Frontend, design and 3D in Mozambique, for more than 14 years.",
+			"art-retrato-lenco": "Portrait with headscarf",
+			"art-retrato-trancas": "Portrait with braids, 2015",
+			"art-perfil-2": "Profile with dreadlocks",
+			"art-perfil-1": "Profile",
+			"art-retrato-sentado": "Seated young man",
+			"art-retrato-luz": "Backlit portrait",
+			"art-figura-cidade": "Figure in the city, 2016",
+			"art-personagem-crianca": "Child character, 2016",
+			"a-3d": "3D portraits and characters",
+			"art-carro": "Car in a parking lot",
+			"art-bicicleta": "Bike trick",
+			"art-danca": "Street dance, still, 2025",
+			"art-urbanzone-motion": "UrbanZone, motion, 2011",
+			"a-scene": "Scenes and animation",
+			"art-nhamas-bar": "Nhama's Bar, façade",
+			"art-maliha": "Maliha, 3D signage",
+			"art-farmacia-mario": "Farmácia Mário, shopfront",
+			"art-carrinha": "Vehicle branding",
+			"art-lales": "Lales Fashion, logo",
+			"art-continental": "Continental Cleaners, logo",
+			"art-urbanzone": "UrbanZone, logo",
+			"art-um-de-junho": "Children’s Day, lettering",
+			"a-brand": "Brands and spaces",
+			"v-prev": "Previous",
+			"v-close": "Close",
+			"v-next": "Next",
+			"art-retrato-folhas": "Portrait among leaves",
+			"art-retrato-turbante": "Portrait with turban",
+			"art-retrato-olhar": "Portrait, skin study",
+			"art-figura-jardim": "Figure in the garden",
+			"art-homem-rua": "Leaning man, 2023",
+			"art-uz-personagem": "UrbanZone character",
+			"art-carro-viaduto": "Car under the overpass",
+			"art-autocarro-2011": "On top of the bus, 2011",
+			"art-cenario": "Urban set, still",
+			"art-ghousia-noite": "Farmácia Ghousia, signage at night",
+			"art-manna": "Manna Software, logo",
+			"art-c-pres": "C-Pres, logo",
+			"art-hack-2024": "#HACK 2024, shirt",
+			"art-greenmoz": "GreenMoz, roll-up",
+			"art-hack4life": "Hack4Life, poster",
+			"art-fina-flor": "Fina Flor, flyer",
+			"art-graffiti": "Digital graffiti",
+			"a-ui": "Apps and interfaces",
+			"art-juris-app": "Juris, app",
+			"art-recall-ui": "reCall, interface",
+			"art-fams": "FAMS, store graphic",
+			"art-doar": "Doar para Transformar, prototype",
+			"a-proc": "Process",
+			"art-leao-malha": "Lion, wireframe, 2025",
+			"art-leao-cabeca": "Lion, materials, 2025",
+			"art-leao-corpo": "Lion, full body, 2025",
+			"art-blender-2016": "Car in Blender, 2016",
+			"art-escultura-2013": "Digital sculpting, 2013",
+			"art-primeiros-2008": "Early work, 2008",
+			"art-sub": "From the first digital graffiti to 3D characters. Click an image to see it larger.",
+			"ap-dica": "Drag to rotate",
+			"ap-cv": "Download CV",
+			"ap-end": "Shall we talk?",
+			"ap-end-p": "This page is HTML, CSS and JavaScript, with no frameworks. The code is open.",
+			"ap-mail": "Send an email",
+			"ap-code": "View the code",
+			"ap-port": "Full portfolio",
+			"nav-apps": "Apps",
+			"ap-nterra": "The game of STOP for bars, churches and events. Everyone answers on their phone, the TV shows the match and a tablet runs it all, in real time and without internet.",
+			"ap-nterra-rodada": "Round",
+			"ap-nterra-resultado": "Results",
+			"ap-nterra-tv": "TV screen",
+			"ap-juris": "Mozambican law explained in plain language, in text and audio. Used by more than 20,000 people.",
+			"ap-juris-inicio": "Home",
+			"ap-kukura": "Connects associations with the people who want to support them: causes, donations and a guided path for each organisation to grow.",
+			"ap-kukura-causas": "Causes",
+			"ap-kukura-doacoes": "Donations",
+			"ap-kukura-jornada": "Journey",
+			"ap-fonte": "The Bible in audio with synchronised text, in African languages. It keeps working without internet.",
+			"ap-fonte-inicio": "Home",
+			"ap-fonte-livros": "Books",
+			"ap-fonte-devocional": "Devotional",
+			"ap-learn": "Learn English by listening. The text follows the voice, and tapping a word shows what it means.",
+			"ap-learn-ler": "Read and listen",
+			"ap-learn-licoes": "Lessons",
+			"ap-fams": "Management of farmers and field agents. In the field, production areas are marked on a map. The office uses the desktop version.",
+			"ap-fams-entrada": "Phone",
+			"ap-fams-mapa": "Map",
+			"ap-fams-desktop": "Desktop",
+			"ap-salmodia": "The Bible in song, with a cassette tape as the player. In development.",
+			"ap-salmodia-entrada": "Welcome",
+			"ap-salmodia-livros": "Books",
+			"ap-kaia": "Draw a street and the city grows around it: buildings, pavements, rivers and bridges, in 3D. The maps come out ready for games.",
+			"ap-kaia-cidade": "City",
+			"ap-kaia-desenho": "Drawing",
+			"ap-kaia-rua": "Street",
+			"ap-enredo": "Write the missions of a game without coding. Each mission is a list of steps, and the story links them together.",
+			"ap-enredo-missao": "Mission",
+			"ap-enredo-historia": "Story",
+			"ap-drap": "A visual page editor that works offline. Drag in blocks from Bootstrap, Material, Ionic or Tailwind and export the code.",
+			"ap-drap-editor": "Editor",
+			"ap-juris-papel": "Design and frontend by me, in a team with Empoderando Moçambique, who build the backend.",
+			"ap-fonte-papel": "Design and frontend by me, in a team with Empoderando Moçambique, who build the backend.",
+			"ap-learn-papel": "Design and frontend by me, in a team with Empoderando Moçambique, who build the backend.",
+			"ap-kukura-papel": "Design and frontend by me, in a team with Empoderando Moçambique, who build the backend.",
+			"ap-fams-papel": "Design and frontend by me, in a team with Empoderando Moçambique, who build the backend.",
+			"ap-nterra-papel": "Design and code by me.",
+			"ap-kaia-papel": "Design and code by me.",
+			"ap-enredo-papel": "Design and code by me.",
+			"ap-salmodia-papel": "Design and code by me.",
+			"ap-drap-papel": "Design and code by me, built on GrapesJS. It began from a small public example on GitHub.",
+			"nav-inicio": "Home",
+			"nav-artes": "Art",
+			"nav-contacto": "Contact",
+			"ap-h1": "Apps by Paulo de Araújo Rosa",
+			"ap-kaia-site": "Kaia website",
+			"p-dondo": "Official city portal",
+			"p-abastece": "Where to find fuel, in real time",
+			"p-semmo": "Mozambique medical emergency system",
+			"p-doamoz": "Donations for healthcare",
+			"p-perpi": "Online shopping, with MZ-Coders",
+			"p-manna": "Management for hospitality and tourism",
+			"p-cyanga": "Now part of Fonte da Vida",
+			"p-tambem": "I also helped on Aidai, Geenetech and Recall",
+			"w-fonte": "App website",
+			"w-learn": "App website",
+			"w-juris": "App website",
+			"os": "I also contribute to open source:",
+			"t-emp": "Frontend and design",
+			"t-urb": "Owner",
+			"t-gol": "3D modelling and Python",
+			"t-moz": "Designer and 3D illustrator",
+			"t-nve": "Video editor and camera operator",
+			"t-ms": "Video, camera and design",
+			"t-afr": "Video and title editor",
+			"desde": "since",
+			"r-premio": "1st place for Best Technology and Innovation at Indigitous Beira 2020, with C-YANGA.",
+			"r-quem": "I have worked on projects supported by",
+			"ver-apps": "See the apps",
+			"ver-artes": "See the art",
+			"nhonga": "An open world game set in Beira, in Unreal Engine 5. It has traffic, crowds, police and rain. In development.",
+			"h-artes": "From graffiti to 3D",
+			"h-prod": "Other products",
+			"h-tools": "Game and 3D tools",
+			"h-sites": "Websites",
+			"h-perc": "Career",
+			"h-stack": "What I work with",
+			"h-rec": "Award and partners",
 		},
 	};
 
@@ -293,153 +353,35 @@
 		}
 	}
 
-	/* ---------- Procedural grid (Kaia-themed) ---------- */
+	/* ---------- Visor de imagens (artes.html) ---------- */
 
-	const GLYPHS = [
-		"M0.5 0.15 L0.5 0.85 M0.15 0.5 L0.85 0.5",
-		"M0.2 0.2 L0.8 0.8 M0.2 0.8 L0.8 0.2",
-		"M0.25 0.25 L0.75 0.25 L0.75 0.75 L0.25 0.75 Z",
-		"M0.5 0.2 L0.8 0.8 L0.2 0.8 Z",
-		"M0.5 0.5 m-0.25 0 a0.25 0.25 0 1 0 0.5 0 a0.25 0.25 0 1 0 -0.5 0",
-		"M0.2 0.5 L0.8 0.5",
-		"M0.3 0.3 L0.7 0.7",
-		"M0.5 0.2 L0.5 0.8",
-		"M0.25 0.65 L0.5 0.35 L0.75 0.65",
-		"M0.3 0.3 L0.7 0.3 L0.7 0.7",
-	];
-
-	const COLORS = [
-		"var(--grelha)",
-		"var(--grelha)",
-		"var(--dna)",
-		"var(--dna)",
-		"var(--warm)",
-		"var(--text-dim)",
-		"var(--text-dim)",
-	];
-
-	function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
-
-	function buildGrelha() {
-		const svg = document.getElementById("grelha");
-		if (!svg) return;
-
-		const cell = 60;
-		const w = window.innerWidth;
-		const h = window.innerHeight;
-		const cols = Math.ceil(w / cell) + 2;
-		const rows = Math.ceil(h / cell) + 2;
-
-		svg.setAttribute("viewBox", `0 0 ${cols} ${rows}`);
-		svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
-		svg.innerHTML = "";
-
-		const ns = "http://www.w3.org/2000/svg";
-
-		for (let y = 0; y < rows; y++) {
-			for (let x = 0; x < cols; x++) {
-				const r = document.createElementNS(ns, "rect");
-				r.setAttribute("class", "cell-bg");
-				r.setAttribute("x", x);
-				r.setAttribute("y", y);
-				r.setAttribute("width", 1);
-				r.setAttribute("height", 1);
-				svg.appendChild(r);
-			}
-		}
-
-		const total = cols * rows;
-		const count = Math.max(20, Math.floor(total * 0.08));
-		const placed = new Set();
-
-		for (let i = 0; i < count; i++) {
-			let cx, cy, key, tries = 0;
-			do {
-				cx = Math.floor(Math.random() * cols);
-				cy = Math.floor(Math.random() * rows);
-				key = cx + "," + cy;
-				tries++;
-			} while (placed.has(key) && tries < 8);
-			placed.add(key);
-
-			const p = document.createElementNS(ns, "path");
-			const glyph = pick(GLYPHS);
-
-			const translated = glyph.replace(/(-?\d*\.?\d+)\s+(-?\d*\.?\d+)/g, (_, a, b) => {
-				return (cx + parseFloat(a)).toFixed(3) + " " + (cy + parseFloat(b)).toFixed(3);
-			});
-			p.setAttribute("d", translated);
-			p.setAttribute("class", "glyph");
-			p.setAttribute("stroke", pick(COLORS));
-			p.style.animationDelay = (Math.random() * 8).toFixed(2) + "s";
-			p.style.animationDuration = (6 + Math.random() * 6).toFixed(2) + "s";
-
-			svg.appendChild(p);
-		}
-	}
-
-	let resizeRaf = null;
-	function onResize() {
-		if (resizeRaf) cancelAnimationFrame(resizeRaf);
-		resizeRaf = requestAnimationFrame(buildGrelha);
-	}
-
-	/* ---------- Contact form (mailto) ---------- */
-
-	function initForm() {
-		const form = document.getElementById("contact-form");
-		if (!form) return;
-
-		form.addEventListener("submit", (ev) => {
+	function initVisor() {
+		const visor = document.getElementById("visor");
+		if (!visor) return;
+		const links = [...document.querySelectorAll(".art-grid a")];
+		let n = 0;
+		const mostrar = (i) => {
+			n = (i + links.length) % links.length;
+			visor.querySelector("img").src = links[n].href;
+			visor.querySelector("p").textContent = links[n].textContent.trim();
+		};
+		links.forEach((a, i) => a.addEventListener("click", (ev) => {
+			if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
 			ev.preventDefault();
-			const name = form.elements["name"].value.trim();
-			const email = form.elements["email"].value.trim();
-			const message = form.elements["message"].value.trim();
-
-			if (!name || !email || !message) {
-				form.reportValidity();
-				return;
-			}
-
-			const lang = document.documentElement.getAttribute("data-lang") || "pt";
-			const subject = lang === "pt"
-				? `[portfolio] mensagem de ${name}`
-				: `[portfolio] message from ${name}`;
-			const body =
-				(lang === "pt" ? "De: " : "From: ") + name + " <" + email + ">\n\n" + message;
-
-			const href = "mailto:rosa.paulo40@gmail.com?subject="
-				+ encodeURIComponent(subject)
-				+ "&body=" + encodeURIComponent(body);
-
-			window.location.href = href;
+			mostrar(i);
+			visor.showModal();
+		}));
+		visor.addEventListener("click", (ev) => {
+			const v = ev.target.closest("button")?.dataset.v;
+			if (v === "0" || ev.target === visor) visor.close();
+			else if (v) mostrar(n + Number(v));
+		});
+		visor.addEventListener("keydown", (ev) => {
+			if (ev.key === "ArrowLeft") mostrar(n - 1);
+			if (ev.key === "ArrowRight") mostrar(n + 1);
 		});
 	}
 
-	/* ---------- Boot ---------- */
-
-	function initPortrait() {
-		const img = document.querySelector(".portrait-disc img");
-		if (!img) return;
-		const markMissing = () => img.closest(".portrait-disc")?.classList.add("no-img");
-		if (img.complete && img.naturalWidth === 0) markMissing();
-		img.addEventListener("error", markMissing, { once: true });
-	}
-
-	function boot() {
-		initLang();
-		buildGrelha();
-		initForm();
-		initPortrait();
-		window.addEventListener("resize", onResize, { passive: true });
-
-		const y = document.getElementById("year");
-		if (y) y.textContent = String(new Date().getFullYear());
-	}
-
-	if (document.readyState === "loading") {
-		document.addEventListener("DOMContentLoaded", boot);
-	} else {
-		boot();
-	}
+	initLang();
+	initVisor();
 })();
