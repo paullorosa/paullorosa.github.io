@@ -81,6 +81,7 @@ img { max-width: 100%; }
 .titulo { padding: 56px var(--lado) 8px; }
 .titulo h1 { font-size: clamp(4rem, 13vw, 13rem); font-weight: 800; font-stretch: 100%; line-height: .85; letter-spacing: -.03em; margin: 0 0 .2em -.05em; }
 .titulo p { max-width: 44ch; font-size: 1.25rem; }
+.titulo .sem-ia { margin-top: 12px; font-weight: 700; }
 .galeria { padding: 72px var(--lado) 0; }
 .galeria:last-of-type { padding-bottom: 80px; }
 .galeria h2 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; font-stretch: 62%; line-height: 1; margin-bottom: 24px; }
