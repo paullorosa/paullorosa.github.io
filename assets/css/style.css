@@ -7,6 +7,9 @@ a { color: inherit; text-underline-offset: .2em; }
 ul, ol { list-style: none; padding: 0; }
 img { max-width: 100%; }
 :focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+/* Aviso só para leitores de ecrã: o link abre noutra aba. */
+a[target="_blank"]::after { content: "" / " (abre em nova aba)"; }
+:lang(en) a[target="_blank"]::after { content: "" / " (opens in new tab)"; }
 .so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* ---------- Comum às três páginas ---------- */
