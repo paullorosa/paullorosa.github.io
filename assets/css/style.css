@@ -93,7 +93,14 @@ img { max-width: 100%; }
 .art-grid a:hover span { text-decoration: underline; }
 .art-grid :is(img, video) { display: block; width: 100%; height: auto; margin-bottom: 8px; background: #f3f3f3; outline: 1px solid rgb(0 0 0 / .1); outline-offset: -1px; }
 
-.filme { position: relative; }
+/* O vídeo ocupa duas colunas; as duas imagens 16:9 ao lado somam a mesma altura. */
+.com-filme { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+.com-filme li { margin: 0; }
+.filme { position: relative; grid-column: span 2; }
+@media (min-width: 900px) {
+	.com-filme { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.filme { grid-row: span 2; }
+}
 .filme button { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; padding: 0; overflow: hidden; text-indent: 200%; white-space: nowrap; background: #0b0b0b; border: 0; border-radius: 50%; cursor: pointer; }
 .filme button::before { content: ""; position: absolute; inset: 14px 15px; border: solid #fff; border-width: 0 5px; }
 .filme button[aria-pressed="true"]::before { inset: 14px 13px 14px 17px; border: 0; background: #fff; clip-path: polygon(0 0, 100% 50%, 0 100%); }
@@ -103,6 +110,7 @@ img { max-width: 100%; }
 	.art-grid a { position: relative; overflow: hidden; }
 	.art-grid :is(img, video) { margin-bottom: 0; transition: transform .6s var(--curva); }
 	.art-grid span { position: absolute; inset: auto 0 0; padding: 14px 16px; background: #0b0b0b; color: #fff; font-size: 1.375rem; font-weight: 700; font-stretch: 62%; line-height: 1.15; transform: translateY(101%); transition: transform .4s var(--curva), font-stretch .5s var(--curva); }
+	.com-filme a, .com-filme :is(img, video) { height: 100%; object-fit: cover; }
 	.art-grid a:is(:hover, :focus-visible) :is(img, video) { transform: scale(1.06); }
 	.art-grid a:is(:hover, :focus-visible) span { transform: none; font-stretch: 100%; text-decoration: none; }
 }
