@@ -11,6 +11,9 @@
 			"ap-learn-capa": "Boas-vindas",
 			"art-ia": "Nenhuma arte desta página foi gerada por IA.",
 			"art-enredo-missao": "Enredo, editor de missões",
+			"art-fonte-leitura": "Fonte da Vida, leitura com áudio, 2026",
+			"art-fonte-leitura-escuro": "Fonte da Vida, tema escuro, 2026",
+			"ap-fonte-leitura": "Leitura com áudio",
 			"art-fonte-devocional": "Fonte da Vida, devocional",
 			"art-drap-editor": "DrapCoding, editor de páginas",
 			"art-kukura-doacoes": "Kukura, doações",
@@ -187,6 +190,9 @@
 			"ap-learn-capa": "Welcome",
 			"art-ia": "No artwork on this page was generated with AI.",
 			"art-enredo-missao": "Enredo, mission editor",
+			"art-fonte-leitura": "Fonte da Vida, reading with audio, 2026",
+			"art-fonte-leitura-escuro": "Fonte da Vida, dark theme, 2026",
+			"ap-fonte-leitura": "Reading with audio",
 			"art-fonte-devocional": "Fonte da Vida, devotional",
 			"art-drap-editor": "DrapCoding, page editor",
 			"art-kukura-doacoes": "Kukura, donations",
@@ -409,6 +415,7 @@
 			visor.setAttribute("aria-label", nome);
 			video.setAttribute("aria-label", nome);
 			visor.querySelector("p").textContent = links[n].querySelector("span:not(.so-leitor)")?.textContent ?? "";
+			visor.querySelector(".conta").textContent = `${n + 1} / ${links.length}`;
 		};
 		links.forEach((a, i) => a.addEventListener("click", (ev) => {
 			if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
