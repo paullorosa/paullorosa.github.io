@@ -7,6 +7,12 @@ a { color: inherit; text-underline-offset: .2em; }
 ul, ol { list-style: none; padding: 0; }
 img { max-width: 100%; }
 :focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+/* Scrollbar com as cores da página. O Chrome ignora o ::-webkit-scrollbar se houver scrollbar-color, daí o @supports. */
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--fundo); }
+::-webkit-scrollbar-thumb { min-height: 60px; background: var(--tinta); border: 4px solid var(--fundo); border-radius: 99px; }
+::-webkit-scrollbar-thumb:is(:hover, :active) { border-width: 2px; }
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-color: var(--tinta) transparent; } }
 /* Aviso só para leitores de ecrã: o link abre noutra aba. */
 a[target="_blank"]::after { content: "" / " (abre em nova aba)"; }
 :lang(en) a[target="_blank"]::after { content: "" / " (opens in new tab)"; }
