@@ -96,10 +96,12 @@ img { max-width: 100%; }
 /* O vídeo ocupa duas colunas; as duas imagens 16:9 ao lado somam a mesma altura. */
 .com-filme { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
 .com-filme li { margin: 0; }
-.filme { position: relative; grid-column: span 2; }
+.filme { position: relative; }
+.com-filme :is(.filme, .par) { grid-column: span 2; }
 @media (min-width: 900px) {
 	.com-filme { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-	.filme { grid-row: span 2; }
+	.com-filme .filme { grid-row: span 2; }
+	.com-filme .par { grid-column: auto; grid-row: span 2; }
 }
 .filme button { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; padding: 0; overflow: hidden; text-indent: 200%; white-space: nowrap; background: #0b0b0b; border: 0; border-radius: 50%; cursor: pointer; }
 .filme button::before { content: ""; position: absolute; inset: 14px 15px; border: solid #fff; border-width: 0 5px; }
