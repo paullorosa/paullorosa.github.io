@@ -111,17 +111,17 @@ img { max-width: 100%; }
 @media (hover: hover) {
 	.art-grid a { position: relative; overflow: hidden; }
 	.art-grid :is(img, video) { margin-bottom: 0; transition: transform .6s var(--curva); }
-	.art-grid span { position: absolute; inset: auto 0 0; padding: 14px 16px; background: #0b0b0b; color: #fff; font-size: 1.375rem; font-weight: 700; font-stretch: 62%; line-height: 1.15; transform: translateY(101%); transition: transform .4s var(--curva), font-stretch .5s var(--curva); }
+	.art-grid span:not(.so-leitor) { position: absolute; inset: auto 0 0; padding: 14px 16px; background: #0b0b0b; color: #fff; font-size: 1.375rem; font-weight: 700; font-stretch: 62%; line-height: 1.15; transform: translateY(101%); transition: transform .4s var(--curva), font-stretch .5s var(--curva); }
 	.com-filme a, .com-filme :is(img, video) { height: 100%; object-fit: cover; }
 	.art-grid a:is(:hover, :focus-visible) :is(img, video) { transform: scale(1.06); }
-	.art-grid a:is(:hover, :focus-visible) span { transform: none; font-stretch: 100%; text-decoration: none; }
+	.art-grid a:is(:hover, :focus-visible) span:not(.so-leitor) { transform: none; font-stretch: 100%; text-decoration: none; }
 }
 
 #visor { margin: auto; max-width: 96vw; max-height: 96vh; padding: 16px; background: #fff; color: #0b0b0b; border: 0; text-align: center; }
 #visor::backdrop { background: rgb(0 0 0 / .88); }
 #visor :is(img, video) { max-height: 76vh; }
 #visor video { width: min(100%, 76vh * var(--r, 1)); height: auto; aspect-ratio: var(--r, 1); }
-#visor p { margin: 12px 0; font-weight: 600; }
+#visor p { min-height: 1lh; margin: 12px 0; font-weight: 600; }
 .visor-nav { display: flex; justify-content: center; gap: 10px; }
 .visor-nav button { font: inherit; font-weight: 600; min-height: 44px; padding: 0 18px; color: inherit; background: none; border: 2px solid; border-radius: 99px; cursor: pointer; }
 
