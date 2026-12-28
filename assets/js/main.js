@@ -40,7 +40,7 @@
 			"a-3d": "Retratos e personagens 3D",
 			"art-carro": "Carro em parque de estacionamento",
 			"art-bicicleta": "Manobra de bicicleta, 2022",
-			"art-danca": "Dança na rua, fotograma, 2025",
+			"art-danca": "Dança na rua, 2025",
 			"art-urbanzone-motion": "UrbanZone, motion, 2011",
 			"a-scene": "Cenas e animação",
 			"art-nhamas-bar": "Nhama's Bar, fachada",
@@ -61,7 +61,6 @@
 			"art-uz-personagem": "Personagem UrbanZone",
 			"art-carro-viaduto": "Carro sob o viaduto",
 			"art-autocarro-2011": "Em cima do autocarro, 2011",
-			"art-cenario": "Cenário urbano, fotograma",
 			"art-ghousia-noite": "Farmácia Ghousia, letreiro à noite, 2022",
 			"art-manna": "Manna Software, logótipo",
 			"art-c-pres": "C-Pres, logótipo",
@@ -203,7 +202,7 @@
 			"a-3d": "3D portraits and characters",
 			"art-carro": "Car in a parking lot",
 			"art-bicicleta": "Bike trick, 2022",
-			"art-danca": "Street dance, still, 2025",
+			"art-danca": "Street dance, 2025",
 			"art-urbanzone-motion": "UrbanZone, motion, 2011",
 			"a-scene": "Scenes and animation",
 			"art-nhamas-bar": "Nhama's Bar, façade",
@@ -224,7 +223,6 @@
 			"art-uz-personagem": "UrbanZone character",
 			"art-carro-viaduto": "Car under the overpass",
 			"art-autocarro-2011": "On top of the bus, 2011",
-			"art-cenario": "Urban set, still",
 			"art-ghousia-noite": "Farmácia Ghousia, signage at night, 2022",
 			"art-manna": "Manna Software, logo",
 			"art-c-pres": "C-Pres, logo",
@@ -376,7 +374,7 @@
 			const filme = links[n].href.endsWith(".mp4");
 			img.hidden = filme;
 			video.hidden = !filme;
-			if (filme) { video.src = links[n].href; video.play().catch(() => {}); }
+			if (filme) { const v = links[n].querySelector("video"); video.style.setProperty("--r", v.width / v.height); video.src = v.src; video.play().catch(() => {}); }
 			else { video.pause(); img.src = links[n].href; }
 			visor.querySelector("p").textContent = links[n].textContent.trim();
 		};
@@ -398,10 +396,9 @@
 		});
 	}
 
-	/* O vídeo da grelha toca enquanto está à vista; o botão pára-o. Com movimento reduzido começa parado. */
-	const filme = document.querySelector(".filme video");
-	if (filme) {
-		const botao = document.querySelector(".filme button");
+	/* Os vídeos da grelha tocam enquanto estão à vista; o botão pára-os. Com movimento reduzido começam parados. */
+	document.querySelectorAll(".filme").forEach((li) => {
+		const filme = li.querySelector("video"), botao = li.querySelector("button");
 		let parado = matchMedia("(prefers-reduced-motion: reduce)").matches, visivel = false;
 		const acertar = () => {
 			botao.setAttribute("aria-pressed", parado);
@@ -410,7 +407,7 @@
 		};
 		botao.addEventListener("click", () => { parado = !parado; acertar(); });
 		new IntersectionObserver(([e]) => { visivel = e.isIntersecting; acertar(); }, { threshold: .4 }).observe(filme);
-	}
+	});
 
 	initLang();
 	initVisor();

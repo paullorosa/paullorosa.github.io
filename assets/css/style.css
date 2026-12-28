@@ -118,7 +118,7 @@ img { max-width: 100%; }
 #visor { margin: auto; max-width: 96vw; max-height: 96vh; padding: 16px; background: #fff; color: #0b0b0b; border: 0; text-align: center; }
 #visor::backdrop { background: rgb(0 0 0 / .88); }
 #visor :is(img, video) { max-height: 76vh; }
-#visor video { width: min(100%, 76vh * 16 / 9); height: auto; aspect-ratio: 16 / 9; }
+#visor video { width: min(100%, 76vh * var(--r, 1)); height: auto; aspect-ratio: var(--r, 1); }
 #visor p { margin: 12px 0; font-weight: 600; }
 .visor-nav { display: flex; justify-content: center; gap: 10px; }
 .visor-nav button { font: inherit; font-weight: 600; min-height: 44px; padding: 0 18px; color: inherit; background: none; border: 2px solid; border-radius: 99px; cursor: pointer; }
